@@ -1,0 +1,240 @@
+import pandas as pd
+
+# ==========================================
+# Creating the DataFrame
+# ==========================================
+
+data = {
+    "RollNo": [101, 102, 103, 104, 105, 106, 107, 108],
+    "Name": ["Amit", "Neha", "Rahul", "Priya",
+             "Rohan", "Kavya", "Arjun", "Simran"],
+    "Department": ["BCA", "BCA", "MCA", "BCA",
+                   "MCA", "MCA", "BCA", "MCA"],
+    "Age": [20, 21, 22, 20, 23, 22, 21, 24],
+    "Marks": [85, 92, 67, 78, 88, 95, 55, 73]
+}
+
+df = pd.DataFrame(data)
+
+
+# ==========================================
+# LEVEL 1 - BASIC
+# ==========================================
+
+# Q1. Display the complete DataFrame
+print("\nQ1. Complete DataFrame:")
+print(df)
+
+# Q2. Display the first 3 records
+print("\nQ2. First 3 Records:")
+print(df.head(3))
+
+# Q3. Display the last 2 records
+print("\nQ3. Last 2 Records:")
+print(df.tail(2))
+
+# Q4. Find the number of rows and columns
+print("\nQ4. Number of Rows and Columns:")
+print(df.shape)
+
+# Q5. Display all column names
+print("\nQ5. Column Names:")
+print(df.columns)
+
+# Q6. Display data types of all columns
+print("\nQ6. Data Types:")
+print(df.dtypes)
+
+# Q7. Display only the Name column
+print("\nQ7. Name Column:")
+print(df["Name"])
+
+# Q8. Display Name and Marks
+print("\nQ8. Name and Marks:")
+print(df[["Name", "Marks"]])
+
+
+# ==========================================
+# LEVEL 2 - SELECTION AND FILTERING
+# ==========================================
+
+# Q9. Students who scored more than 80
+print("\nQ9. Marks Greater Than 80:")
+print(df[df["Marks"] > 80])
+
+# Q10. Students who scored less than 70
+print("\nQ10. Marks Less Than 70:")
+print(df[df["Marks"] < 70])
+
+# Q11. Students whose marks are between 70 and 90
+print("\nQ11. Marks Between 70 and 90:")
+print(df[df["Marks"].between(70, 90)])
+
+# Q12. Students belonging to BCA department
+print("\nQ12. BCA Students:")
+print(df[df["Department"] == "BCA"])
+
+# Q13. MCA students who scored more than 80
+print("\nQ13. MCA Students Scoring Above 80:")
+print(df[(df["Department"] == "MCA") & (df["Marks"] > 80)])
+
+# Q14. Students whose age is greater than 21
+print("\nQ14. Students Older Than 21:")
+print(df[df["Age"] > 21])
+
+
+# ==========================================
+# LEVEL 3 - DATA ANALYSIS
+# ==========================================
+
+# Q15. Calculate average marks
+print("\nQ15. Average Marks:")
+print(df["Marks"].mean())
+
+# Q16. Find maximum marks
+print("\nQ16. Maximum Marks:")
+print(df["Marks"].max())
+
+# Q17. Find minimum marks
+print("\nQ17. Minimum Marks:")
+print(df["Marks"].min())
+
+# Q18. Find median marks
+print("\nQ18. Median Marks:")
+print(df["Marks"].median())
+
+# Q19. Count students scoring above 75
+print("\nQ19. Students Scoring Above 75:")
+print((df["Marks"] > 75).sum())
+
+# Q20. Average marks of BCA students
+print("\nQ20. Average Marks of BCA Students:")
+print(df[df["Department"] == "BCA"]["Marks"].mean())
+
+# Q21. Average marks of MCA students
+print("\nQ21. Average Marks of MCA Students:")
+print(df[df["Department"] == "MCA"]["Marks"].mean())
+
+# Q22. Find the highest-scoring student
+print("\nQ22. Highest-Scoring Student:")
+print(df[df["Marks"] == df["Marks"].max()])
+
+
+# ==========================================
+# LEVEL 4 - DATA MANIPULATION
+# ==========================================
+
+# Q23. Add Bonus column with 5 marks
+df["Bonus"] = 5
+
+print("\nQ23. DataFrame After Adding Bonus:")
+print(df)
+
+# Q24. Create FinalMarks column
+df["FinalMarks"] = df["Marks"] + df["Bonus"]
+
+print("\nQ24. Final Marks:")
+print(df[["Name", "Marks", "Bonus", "FinalMarks"]])
+
+# Q25. Create Result column
+df["Result"] = df["Marks"].apply(
+    lambda x: "Pass" if x >= 40 else "Fail"
+)
+
+print("\nQ25. Student Results:")
+print(df[["Name", "Marks", "Result"]])
+
+# Q26. Create Grade column
+conditions = [
+    df["Marks"] >= 90,
+    df["Marks"] >= 80,
+    df["Marks"] >= 70,
+    df["Marks"] >= 60
+]
+
+grades = ["A+", "A", "B", "C"]
+
+df["Grade"] = pd.Series(
+    pd.cut(
+        df["Marks"],
+        bins=[-float("inf"), 60, 70, 80, 90, float("inf")],
+        labels=["D", "C", "B", "A", "A+"],
+        right=False
+    ),
+    index=df.index
+)
+
+print("\nQ26. Student Grades:")
+print(df[["Name", "Marks", "Grade"]])
+
+
+# ==========================================
+# LEVEL 5 - RANKING
+# ==========================================
+
+# Q27. Sort students by marks (highest to lowest)
+print("\nQ27. Students Sorted by Marks:")
+print(df.sort_values(by="Marks", ascending=False))
+
+# Q28. Display top 3 students
+print("\nQ28. Top 3 Students:")
+print(df.nlargest(3, "Marks"))
+
+# Q29. Add Rank column based on marks
+df["Rank"] = df["Marks"].rank(
+    ascending=False,
+    method="min"
+).astype(int)
+
+print("\nQ29. Students with Rank:")
+print(df[["Name", "Marks", "Rank"]])
+
+
+# ==========================================
+# LEVEL 6 - GROUP ANALYSIS
+# ==========================================
+
+# Q30. Number of students in each department
+print("\nQ30. Students in Each Department:")
+print(df.groupby("Department")["Name"].count())
+
+# Q31. Average marks of each department
+print("\nQ31. Average Marks of Each Department:")
+print(df.groupby("Department")["Marks"].mean())
+
+# Q32. Maximum marks in each department
+print("\nQ32. Maximum Marks in Each Department:")
+print(df.groupby("Department")["Marks"].max())
+
+# Q33. Minimum marks in each department
+print("\nQ33. Minimum Marks in Each Department:")
+print(df.groupby("Department")["Marks"].min())
+
+# Combined Group Analysis
+print("\nCombined Group Analysis:")
+print(
+    df.groupby("Department")["Marks"].agg(
+        ["count", "mean", "max", "min"]
+    )
+)
+
+
+# ==========================================
+# CHALLENGE QUESTION - STUDENT MERIT LIST
+# ==========================================
+
+merit_list = df[
+    ["Rank", "RollNo", "Name", "Department",
+     "Marks", "Grade", "Result"]
+].sort_values(by="Marks", ascending=False)
+
+print("\nFinal Student Merit List:")
+print(merit_list)
+
+# Export merit list to Excel
+merit_list.to_excel("student_merit_list.xlsx", index=False)
+
+print("\nMerit List successfully exported to Excel!")
+
+
+
