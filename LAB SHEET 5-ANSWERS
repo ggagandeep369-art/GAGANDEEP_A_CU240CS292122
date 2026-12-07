@@ -1,0 +1,429 @@
+# LAB SHEET 5
+# Python Libraries and Applications
+# OpenCV
+
+import cv2
+import numpy as np
+import os
+
+
+# Q1. Load and Display an Image Using OpenCV
+
+def q1():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    cv2.imshow("Original Image", img)
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q2. Convert Color Image to Grayscale
+
+def q2():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Grayscale Image", gray)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q3. Display RGB and HSV Versions of an Image
+
+def q3():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+
+    cv2.imshow("RGB Image", cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR))
+    cv2.imshow("HSV Image", hsv)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q4. Resize Image to 200x200 Pixels
+
+def q4():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    resized = cv2.resize(img, (200, 200))
+
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Resized Image", resized)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q5. Rotate Image by 45 Degrees
+
+def q5():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    height, width = img.shape[:2]
+
+    center = (width // 2, height // 2)
+
+    matrix = cv2.getRotationMatrix2D(center, 45, 1)
+
+    rotated = cv2.warpAffine(img, matrix, (width, height))
+
+    cv2.imshow("Rotated Image", rotated)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q6. Image Flipping (Horizontal, Vertical, Both)
+
+def q6():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    horizontal = cv2.flip(img, 1)
+    vertical = cv2.flip(img, 0)
+    both = cv2.flip(img, -1)
+
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Horizontal Flip", horizontal)
+    cv2.imshow("Vertical Flip", vertical)
+    cv2.imshow("Both Flipped", both)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q7. Crop a Specific Region from an Image
+
+def q7():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    cropped = img[50:250, 50:250]
+
+    cv2.imshow("Original Image", img)
+    cv2.imshow("Cropped Image", cropped)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q8. Detect Faces Using Haar Cascade
+
+def q8():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    face_cascade = cv2.CascadeClassifier(
+        cv2.data.haarcascades +
+        "haarcascade_frontalface_default.xml"
+    )
+
+    faces = face_cascade.detectMultiScale(
+        gray, scaleFactor=1.1, minNeighbors=5
+    )
+
+    for (x, y, w, h) in faces:
+        cv2.rectangle(
+            img, (x, y), (x+w, y+h),
+            (0, 255, 0), 2
+        )
+
+    print("Faces Detected:", len(faces))
+
+    cv2.imshow("Face Detection", img)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q9. Detect Eyes Using Haar Cascade
+
+def q9():
+    img = cv2.imread("image.jpg")
+
+    if img is None:
+        print("Image not found!")
+        return
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    eye_cascade = cv2.CascadeClassifier(
+        cv2.data.haarcascades +
+        "haarcascade_eye.xml"
+    )
+
+    eyes = eye_cascade.detectMultiScale(
+        gray, scaleFactor=1.1, minNeighbors=5
+    )
+
+    for (x, y, w, h) in eyes:
+        cv2.rectangle(
+            img, (x, y), (x+w, y+h),
+            (255, 0, 0), 2
+        )
+
+    print("Eyes Detected:", len(eyes))
+
+    cv2.imshow("Eye Detection", img)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q10. Identify Basic Geometric Shapes
+
+def q10():
+    img = np.zeros((400, 400, 3), dtype=np.uint8)
+
+    cv2.circle(img, (100, 100), 50, (255, 255, 255), -1)
+    cv2.rectangle(img, (200, 50), (350, 150), (255, 255, 255), -1)
+
+    points = np.array([[100, 250], [50, 350], [150, 350]])
+    cv2.fillPoly(img, [points], (255, 255, 255))
+
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    contours, _ = cv2.findContours(
+        gray, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+    )
+
+    for contour in contours:
+        approx = cv2.approxPolyDP(
+            contour,
+            0.04 * cv2.arcLength(contour, True),
+            True
+        )
+
+        area = cv2.contourArea(contour)
+
+        if len(approx) == 3:
+            shape = "Triangle"
+
+        elif len(approx) == 4:
+            x, y, w, h = cv2.boundingRect(approx)
+
+            if abs(w - h) < 10:
+                shape = "Square"
+            else:
+                shape = "Rectangle"
+
+        else:
+            shape = "Circle"
+
+        cv2.putText(
+            img, shape,
+            tuple(approx[0][0]),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            0.6, (0, 255, 0), 2
+        )
+
+    cv2.imshow("Shape Detection", img)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q11. Capture Video Using Webcam
+
+def q11():
+    cap = cv2.VideoCapture(0)
+
+    if not cap.isOpened():
+        print("Cannot access webcam!")
+        return
+
+    while True:
+        ret, frame = cap.read()
+
+        if not ret:
+            break
+
+        cv2.imshow("Live Webcam", frame)
+
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+
+# Q12. Convert Webcam Video to Grayscale
+
+def q12():
+    cap = cv2.VideoCapture(0)
+
+    if not cap.isOpened():
+        print("Cannot access webcam!")
+        return
+
+    while True:
+        ret, frame = cap.read()
+
+        if not ret:
+            break
+
+        gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+        cv2.imshow("Grayscale Video", gray)
+
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+
+# Q13. Capture and Save 100 Webcam Frames
+
+def q13():
+    cap = cv2.VideoCapture(0)
+
+    if not cap.isOpened():
+        print("Cannot access webcam!")
+        return
+
+    os.makedirs("captured_frames", exist_ok=True)
+
+    count = 0
+
+    while count < 100:
+        ret, frame = cap.read()
+
+        if not ret:
+            break
+
+        cv2.imshow("Capturing Frames", frame)
+
+        filename = f"captured_frames/frame_{count+1}.jpg"
+        cv2.imwrite(filename, frame)
+
+        count += 1
+
+        if cv2.waitKey(1) & 0xFF == ord('q'):
+            break
+
+    cap.release()
+    cv2.destroyAllWindows()
+
+    print("Frames Saved:", count)
+
+
+# Q14. Draw Rectangle, Circle and Line on Blank Canvas
+
+def q14():
+    canvas = np.zeros((500, 500, 3), dtype=np.uint8)
+
+    cv2.rectangle(
+        canvas, (50, 50), (200, 200),
+        (0, 255, 0), 3
+    )
+
+    cv2.circle(
+        canvas, (350, 120), 70,
+        (255, 0, 0), 3
+    )
+
+    cv2.line(
+        canvas, (50, 300), (450, 300),
+        (0, 0, 255), 3
+    )
+
+    cv2.imshow("Drawing Shapes", canvas)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# Q15. Add Text Using Different Font Styles and Sizes
+
+def q15():
+    img = np.zeros((500, 700, 3), dtype=np.uint8)
+
+    cv2.putText(
+        img, "OpenCV Text Example",
+        (50, 80),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        1, (0, 255, 0), 2
+    )
+
+    cv2.putText(
+        img, "Different Font Style",
+        (50, 180),
+        cv2.FONT_HERSHEY_COMPLEX,
+        0.8, (255, 0, 0), 2
+    )
+
+    cv2.putText(
+        img, "Python Libraries",
+        (50, 280),
+        cv2.FONT_HERSHEY_TRIPLEX,
+        1.2, (0, 0, 255), 2
+    )
+
+    cv2.imshow("Text on Image", img)
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+
+# MAIN MENU
+
+while True:
+
+    print("\n===== LAB SHEET 5 =====")
+    print("Enter 1-15 to execute a question.")
+    print("Enter 0 to exit.")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 0:
+        print("Program Ended.")
+        break
+
+    functions = {
+        1: q1, 2: q2, 3: q3, 4: q4, 5: q5,
+        6: q6, 7: q7, 8: q8, 9: q9, 10: q10,
+        11: q11, 12: q12, 13: q13, 14: q14, 15: q15
+    }
+
+    if choice in functions:
+        functions[choice]()
+    else:
+        print("Invalid choice! Enter a number between 0 and 15.")
