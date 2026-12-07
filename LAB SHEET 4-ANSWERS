@@ -1,0 +1,413 @@
+# LAB SHEET 4
+# Python Libraries and Applications
+# TensorFlow and Keras
+
+import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
+
+from tensorflow.keras.models import Sequential, Model, load_model
+from tensorflow.keras.layers import Dense, Input, Dropout
+from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
+
+
+# Q1. Install and Verify TensorFlow Version
+
+def q1():
+    print("TensorFlow Version:", tf.__version__)
+
+
+# Q2. Simple Linear Regression Using TensorFlow
+
+def q2():
+    x = np.array([1, 2, 3, 4, 5], dtype=float)
+    y = np.array([2, 4, 6, 8, 10], dtype=float)
+
+    model = Sequential([
+        Input(shape=(1,)),
+        Dense(1)
+    ])
+
+    model.compile(optimizer='sgd', loss='mean_squared_error')
+    model.fit(x, y, epochs=100, verbose=0)
+
+    print("Prediction for 6:", model.predict(np.array([6.0])))
+
+
+# Q3. Element-wise Matrix Multiplication
+
+def q3():
+    a = tf.constant([[1, 2], [3, 4]])
+    b = tf.constant([[5, 6], [7, 8]])
+
+    result = tf.multiply(a, b)
+
+    print("Matrix A:\n", a.numpy())
+    print("Matrix B:\n", b.numpy())
+    print("Element-wise Multiplication:\n", result.numpy())
+
+
+# Q4. Calculate Gradients Using GradientTape
+
+def q4():
+    x = tf.Variable(3.0)
+
+    with tf.GradientTape() as tape:
+        y = x ** 2 + 2 * x + 1
+
+    gradient = tape.gradient(y, x)
+
+    print("Function Value:", y.numpy())
+    print("Gradient:", gradient.numpy())
+
+
+# Q5. Custom Loss Function and Model Compilation
+
+def q5():
+    def custom_loss(y_true, y_pred):
+        return tf.reduce_mean(tf.square(y_true - y_pred))
+
+    x = np.array([[1], [2], [3], [4], [5]], dtype=float)
+    y = np.array([[2], [4], [6], [8], [10]], dtype=float)
+
+    model = Sequential([
+        Input(shape=(1,)),
+        Dense(1)
+    ])
+
+    model.compile(optimizer='adam', loss=custom_loss)
+    model.fit(x, y, epochs=50, verbose=0)
+
+    print("Model trained using custom loss function.")
+
+
+# Q6. Implement ReLU Activation Function
+
+def q6():
+    x = tf.constant([-3.0, -1.0, 0.0, 2.0, 4.0])
+
+    result = tf.nn.relu(x)
+
+    print("Original Values:", x.numpy())
+    print("After ReLU:", result.numpy())
+
+
+# Q7. Train Neural Network to Approximate Sine Function
+
+def q7():
+    x = np.linspace(0, 2 * np.pi, 100).reshape(-1, 1)
+    y = np.sin(x)
+
+    model = Sequential([
+        Input(shape=(1,)),
+        Dense(32, activation='relu'),
+        Dense(32, activation='relu'),
+        Dense(1)
+    ])
+
+    model.compile(optimizer='adam', loss='mse')
+    model.fit(x, y, epochs=100, verbose=0)
+
+    predictions = model.predict(x, verbose=0)
+
+    plt.plot(x, y, label='Actual Sine')
+    plt.plot(x, predictions, label='Predicted Sine')
+    plt.legend()
+    plt.title("Sine Function Approximation")
+    plt.show()
+
+
+# Q8. Feedforward Neural Network for Binary Classification
+
+def q8():
+    x = np.array([
+        [0, 0], [0, 1], [1, 0], [1, 1],
+        [0, 0], [0, 1], [1, 0], [1, 1]
+    ], dtype=float)
+
+    y = np.array([0, 1, 1, 1, 0, 1, 1, 1])
+
+    model = Sequential([
+        Input(shape=(2,)),
+        Dense(8, activation='relu'),
+        Dense(1, activation='sigmoid')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='binary_crossentropy',
+        metrics=['accuracy']
+    )
+
+    model.fit(x, y, epochs=100, verbose=0)
+
+    print("Model Evaluation:")
+    model.evaluate(x, y, verbose=0)
+
+    print("Predictions:\n", model.predict(x, verbose=0))
+
+
+# Q9. Display Model Summary and Architecture
+
+def q9():
+    model = Sequential([
+        Input(shape=(10,)),
+        Dense(16, activation='relu'),
+        Dense(8, activation='relu'),
+        Dense(1, activation='sigmoid')
+    ])
+
+    model.summary()
+
+    tf.keras.utils.plot_model(
+        model,
+        to_file='model.png',
+        show_shapes=True,
+        show_layer_names=True
+    )
+
+    print("Model architecture saved as model.png")
+
+
+# Q10. Save and Load a Trained Keras Model
+
+def q10():
+    x = np.array([[1], [2], [3], [4]], dtype=float)
+    y = np.array([[2], [4], [6], [8]], dtype=float)
+
+    model = Sequential([
+        Input(shape=(1,)),
+        Dense(1)
+    ])
+
+    model.compile(optimizer='adam', loss='mse')
+    model.fit(x, y, epochs=50, verbose=0)
+
+    model.save('my_model.keras')
+    print("Model saved successfully.")
+
+    loaded_model = load_model('my_model.keras')
+
+    prediction = loaded_model.predict(
+        np.array([[5.0]]), verbose=0
+    )
+
+    print("Prediction:", prediction)
+
+
+# Q11. EarlyStopping and ModelCheckpoint
+
+def q11():
+    x = np.random.rand(100, 1)
+    y = 2 * x + 1
+
+    model = Sequential([
+        Input(shape=(1,)),
+        Dense(16, activation='relu'),
+        Dense(1)
+    ])
+
+    model.compile(optimizer='adam', loss='mse')
+
+    early_stop = EarlyStopping(
+        monitor='val_loss',
+        patience=5,
+        restore_best_weights=True
+    )
+
+    checkpoint = ModelCheckpoint(
+        'best_model.keras',
+        monitor='val_loss',
+        save_best_only=True
+    )
+
+    model.fit(
+        x, y,
+        epochs=100,
+        validation_split=0.2,
+        callbacks=[early_stop, checkpoint],
+        verbose=0
+    )
+
+    print("Training completed using callbacks.")
+
+
+# Q12. Demonstrate Dropout to Reduce Overfitting
+
+def q12():
+    x = np.random.rand(200, 10)
+    y = np.random.randint(0, 2, 200)
+
+    model = Sequential([
+        Input(shape=(10,)),
+        Dense(64, activation='relu'),
+        Dropout(0.5),
+        Dense(32, activation='relu'),
+        Dropout(0.3),
+        Dense(1, activation='sigmoid')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='binary_crossentropy',
+        metrics=['accuracy']
+    )
+
+    model.fit(x, y, epochs=20, validation_split=0.2, verbose=0)
+
+    print("Model trained using Dropout.")
+    print("Dropout helps reduce overfitting by randomly disabling neurons during training.")
+
+
+# Q13. Functional API with Multiple Inputs and Outputs
+
+def q13():
+    input1 = Input(shape=(5,), name='input1')
+    input2 = Input(shape=(5,), name='input2')
+
+    combined = tf.keras.layers.Concatenate()([input1, input2])
+
+    hidden = Dense(16, activation='relu')(combined)
+
+    output1 = Dense(1, activation='sigmoid', name='output1')(hidden)
+    output2 = Dense(1, activation='linear', name='output2')(hidden)
+
+    model = Model(
+        inputs=[input1, input2],
+        outputs=[output1, output2]
+    )
+
+    model.compile(
+        optimizer='adam',
+        loss=['binary_crossentropy', 'mse']
+    )
+
+    x1 = np.random.rand(100, 5)
+    x2 = np.random.rand(100, 5)
+
+    y1 = np.random.randint(0, 2, (100, 1))
+    y2 = np.random.rand(100, 1)
+
+    model.fit([x1, x2], [y1, y2], epochs=5, verbose=0)
+
+    print("Functional API Model Summary:")
+    model.summary()
+
+
+# Q14. Hyperparameter Tuning Using Keras Tuner
+
+def q14():
+    try:
+        import keras_tuner as kt
+
+        x = np.random.rand(100, 5)
+        y = np.random.randint(0, 2, 100)
+
+        def build_model(hp):
+            model = Sequential([
+                Input(shape=(5,)),
+                Dense(
+                    units=hp.Int('units', 8, 32, step=8),
+                    activation='relu'
+                ),
+                Dense(1, activation='sigmoid')
+            ])
+
+            model.compile(
+                optimizer=hp.Choice(
+                    'optimizer', ['adam', 'sgd']
+                ),
+                loss='binary_crossentropy',
+                metrics=['accuracy']
+            )
+
+            return model
+
+        tuner = kt.RandomSearch(
+            build_model,
+            objective='val_accuracy',
+            max_trials=3,
+            directory='tuning',
+            project_name='lab4'
+        )
+
+        tuner.search(
+            x, y,
+            epochs=5,
+            validation_split=0.2
+        )
+
+        print("Best Hyperparameters:")
+        print(tuner.get_best_hyperparameters()[0].values)
+
+    except ImportError:
+        print("Install Keras Tuner using: pip install keras-tuner")
+
+
+# Q15. Plot Training and Validation Loss and Accuracy
+
+def q15():
+    x = np.random.rand(200, 5)
+    y = np.random.randint(0, 2, 200)
+
+    model = Sequential([
+        Input(shape=(5,)),
+        Dense(16, activation='relu'),
+        Dense(1, activation='sigmoid')
+    ])
+
+    model.compile(
+        optimizer='adam',
+        loss='binary_crossentropy',
+        metrics=['accuracy']
+    )
+
+    history = model.fit(
+        x, y,
+        epochs=20,
+        validation_split=0.2,
+        verbose=0
+    )
+
+    # Plot Loss
+    plt.plot(history.history['loss'], label='Training Loss')
+    plt.plot(history.history['val_loss'], label='Validation Loss')
+    plt.title('Training and Validation Loss')
+    plt.xlabel('Epochs')
+    plt.ylabel('Loss')
+    plt.legend()
+    plt.show()
+
+    # Plot Accuracy
+    plt.plot(history.history['accuracy'], label='Training Accuracy')
+    plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
+    plt.title('Training and Validation Accuracy')
+    plt.xlabel('Epochs')
+    plt.ylabel('Accuracy')
+    plt.legend()
+    plt.show()
+
+
+# MAIN MENU
+
+while True:
+    print("\n===== LAB SHEET 4 =====")
+    print("Enter 1-15 to execute a question.")
+    print("Enter 0 to exit.")
+
+    choice = int(input("Enter your choice: "))
+
+    if choice == 0:
+        print("Program Ended.")
+        break
+
+    functions = {
+        1: q1, 2: q2, 3: q3, 4: q4, 5: q5,
+        6: q6, 7: q7, 8: q8, 9: q9, 10: q10,
+        11: q11, 12: q12, 13: q13, 14: q14, 15: q15
+    }
+
+    if choice in functions:
+        functions[choice]()
+    else:
+        print("Invalid choice. Enter a number between 0 and 15.")
