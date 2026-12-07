@@ -1,0 +1,384 @@
+import numpy as np
+import sys
+import matplotlib.pyplot as plt
+
+
+# ==========================================
+# Q1. Create an array of multiples of 7
+# ==========================================
+
+arr = np.arange(7, 101, 7)
+print("Q1:", arr)
+print("Length:", len(arr))
+
+
+# ==========================================
+# Q2. Create a 4x4 array filled with 9
+# ==========================================
+
+arr = np.full((4, 4), 9)
+print("\nQ2:\n", arr)
+
+
+# ==========================================
+# Q3. Convert integer array into float
+# ==========================================
+
+arr = np.arange(1, 11)
+print("\nQ3 Original:", arr)
+
+float_arr = arr.astype(float)
+
+print("Converted Array:", float_arr)
+print("Data Type:", float_arr.dtype)
+
+
+# ==========================================
+# Q4. Compare memory size of list and NumPy array
+# ==========================================
+
+lst = [10, 20, 30, 40, 50]
+arr = np.array(lst)
+
+print("\nQ4 Python List Memory:", sys.getsizeof(lst))
+print("NumPy Array Memory:", sys.getsizeof(arr))
+
+
+# ==========================================
+# Q5. Extract four corner elements of a 6x6 array
+# ==========================================
+
+arr = np.arange(1, 37).reshape(6, 6)
+
+corners = np.array([
+    arr[0, 0],
+    arr[0, -1],
+    arr[-1, 0],
+    arr[-1, -1]
+])
+
+print("\nQ5 Array:\n", arr)
+print("Corner Elements:", corners)
+
+
+# ==========================================
+# Q6. Extract every third element starting from index 1
+# ==========================================
+
+arr = np.arange(1, 13)
+
+result = arr[1::3]
+
+print("\nQ6 Original Array:", arr)
+print("Extracted Elements:", result)
+
+
+# ==========================================
+# Q7. Reverse the rows of a 5x5 array
+# ==========================================
+
+arr = np.arange(1, 26).reshape(5, 5)
+
+result = arr[::-1, :]
+
+print("\nQ7 Original Array:\n", arr)
+print("Reversed Rows:\n", result)
+
+
+# ==========================================
+# Q8. Replace elements divisible by 3 with -1
+# ==========================================
+
+arr = np.arange(1, 11)
+
+arr[arr % 3 == 0] = -1
+
+print("\nQ8 Result:", arr)
+
+
+# ==========================================
+# Q9. Normalize an array between 0 and 1
+# ==========================================
+
+arr = np.array([10, 20, 30, 40, 50])
+
+normalized = (arr - np.min(arr)) / (np.max(arr) - np.min(arr))
+
+print("\nQ9 Original Array:", arr)
+print("Normalized Array:", normalized)
+
+
+# ==========================================
+# Q10. Transpose a matrix and verify
+# ==========================================
+
+arr = np.array([
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+])
+
+transpose = arr.T
+original = transpose.T
+
+print("\nQ10 Transpose:\n", transpose)
+print("Original Matrix Restored:\n", original)
+print("Verification:", np.array_equal(arr, original))
+
+
+# ==========================================
+# Q11. Find maximum value and its index using argmax
+# ==========================================
+
+arr = np.random.randint(1, 100, 10)
+
+maximum = np.max(arr)
+index = np.argmax(arr)
+
+print("\nQ11 Array:", arr)
+print("Maximum Value:", maximum)
+print("Index Position:", index)
+
+
+# ==========================================
+# Q12. Element-wise remainder of two arrays
+# ==========================================
+
+arr1 = np.array([10, 20, 30, 40])
+arr2 = np.array([3, 4, 7, 6])
+
+result = np.remainder(arr1, arr2)
+
+print("\nQ12 Remainder:", result)
+
+
+# ==========================================
+# Q13. Stack two 2x3 arrays into a 3D array
+# ==========================================
+
+arr1 = np.array([[1, 2, 3], [4, 5, 6]])
+arr2 = np.array([[7, 8, 9], [10, 11, 12]])
+
+result = np.stack((arr1, arr2))
+
+print("\nQ13 Stacked Array:\n", result)
+print("Shape:", result.shape)
+
+
+# ==========================================
+# Q14. Concatenate three arrays after reshaping
+# ==========================================
+
+arr1 = np.array([1, 2])
+arr2 = np.array([3, 4, 5, 6])
+arr3 = np.array([7, 8, 9, 10, 11, 12])
+
+arr1 = arr1.reshape(1, 2)
+arr2 = arr2.reshape(2, 2)
+arr3 = arr3.reshape(3, 2)
+
+result = np.concatenate((arr1, arr2, arr3), axis=0)
+
+print("\nQ14 Concatenated Array:\n", result)
+
+
+# ==========================================
+# Q15. Reshape 1D array into 4x4 and transpose
+# ==========================================
+
+arr = np.arange(1, 17)
+
+matrix = arr.reshape(4, 4)
+result = np.transpose(matrix)
+
+print("\nQ15 Original Matrix:\n", matrix)
+print("Transposed Matrix:\n", result)
+
+
+# ==========================================
+# Q16. Split a 3D array into two equal parts
+# ==========================================
+
+arr = np.arange(1, 33).reshape(2, 4, 4)
+
+parts = np.split(arr, 2, axis=0)
+
+print("\nQ16 First Part:\n", parts[0])
+print("Second Part:\n", parts[1])
+
+
+# ==========================================
+# Q17. Split 17 elements into 4 parts
+# ==========================================
+
+arr = np.arange(1, 18)
+
+parts = np.array_split(arr, 4)
+
+print("\nQ17 Split Arrays:")
+
+for i, part in enumerate(parts):
+    print("Part", i + 1, ":", part)
+    print("Size:", part.size)
+
+
+# ==========================================
+# Q18. Identify and remove outliers
+# ==========================================
+
+arr = np.array([10, 12, 14, 15, 16, 18, 20, 100])
+
+mean = np.mean(arr)
+std = np.std(arr)
+
+result = arr[np.abs(arr - mean) <= 2 * std]
+
+print("\nQ18 Original Array:", arr)
+print("Array After Removing Outliers:", result)
+
+
+# ==========================================
+# Q19. Calculate student and subject averages
+# ==========================================
+
+marks = np.array([
+    [80, 75, 85, 90],
+    [70, 65, 80, 75],
+    [90, 85, 95, 80],
+    [60, 70, 65, 75],
+    [85, 90, 80, 95]
+])
+
+student_avg = np.mean(marks, axis=1)
+subject_avg = np.mean(marks, axis=0)
+
+print("\nQ19 Student Averages:", student_avg)
+print("Subject Averages:", subject_avg)
+
+
+# ==========================================
+# Q20. Calculate correlation coefficient
+# ==========================================
+
+arr1 = np.array([10, 20, 30, 40, 50])
+arr2 = np.array([15, 25, 35, 45, 55])
+
+result = np.corrcoef(arr1, arr2)
+
+print("\nQ20 Correlation Coefficient:\n", result)
+
+
+# ==========================================
+# Q21. Save and load a CSV file
+# ==========================================
+
+arr = np.random.randint(1, 100, (5, 5))
+
+np.savetxt("data.csv", arr, delimiter=",", fmt="%d")
+
+loaded_arr = np.loadtxt("data.csv", delimiter=",", dtype=int)
+
+print("\nQ21 Original Array:\n", arr)
+print("Loaded Array:\n", loaded_arr)
+print("Arrays Match:", np.array_equal(arr, loaded_arr))
+
+
+# ==========================================
+# Q22. Save and load multiple arrays using NPZ
+# ==========================================
+
+arr1 = np.array([1, 2, 3, 4])
+arr2 = np.array([[5, 6], [7, 8]])
+arr3 = np.array([10, 20, 30])
+
+np.savez("arrays.npz", array1=arr1, array2=arr2, array3=arr3)
+
+data = np.load("arrays.npz")
+
+print("\nQ22 Names of Arrays:")
+
+for name in data.files:
+    print(name)
+
+data.close()
+
+
+# ==========================================
+# Q23. Generate and sort a random 3x3 matrix
+# ==========================================
+
+arr = np.random.randint(10, 51, (3, 3))
+
+result = np.sort(arr, axis=1)
+
+print("\nQ23 Original Matrix:\n", arr)
+print("Sorted Matrix:\n", result)
+
+
+# ==========================================
+# Q24. Simulate a biased coin using Binomial distribution
+# ==========================================
+
+flips = np.random.binomial(1, 0.7, 200)
+
+heads = np.sum(flips)
+proportion = heads / 200
+
+print("\nQ24 Total Heads:", heads)
+print("Proportion of Heads:", proportion)
+
+
+# ==========================================
+# Q25. Normal distribution and count values outside [-4, 4]
+# ==========================================
+
+arr = np.random.normal(0, 2, 2000)
+
+count = np.sum((arr < -4) | (arr > 4))
+
+print("\nQ25 Values Outside [-4, 4]:", count)
+
+
+# ==========================================
+# Q26. Simulate website visits using Poisson distribution
+# ==========================================
+
+visits = np.random.poisson(5, 60)
+
+highest = np.max(visits)
+minute = np.argmax(visits) + 1
+
+print("\nQ26 Website Visits:", visits)
+print("Highest Visits:", highest)
+print("Minute with Highest Visits:", minute)
+
+plt.plot(range(1, 61), visits, marker='o')
+plt.xlabel("Minute")
+plt.ylabel("Website Visits")
+plt.title("Website Visits Per Minute")
+plt.show()
+
+
+# ==========================================
+# Q27. Simulate product survey using Multinomial distribution
+# ==========================================
+
+result = np.random.multinomial(200, [0.5, 0.3, 0.2])
+
+print("\nQ27 Product 1 Votes:", result[0])
+print("Product 2 Votes:", result[1])
+print("Product 3 Votes:", result[2])
+
+
+# ==========================================
+# Q28. Generate and shuffle a deck of 52 cards
+# ==========================================
+
+deck = np.arange(1, 53)
+
+shuffled_deck = np.random.permutation(deck)
+
+hand = shuffled_deck[:5]
+
+print("\nQ28 Shuffled Deck:", shuffled_deck)
+print("Five Cards in Hand:", hand)
