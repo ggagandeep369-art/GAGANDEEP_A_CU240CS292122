@@ -9,7 +9,7 @@ This repository contains solutions to the practical lab assignments for the **Py
 |---|---|
 | Lab Sheet 1 | NumPy – Array Creation, Operations, Indexing and Statistics |
 | Lab Sheet 2 | Pandas – DataFrames, Data Manipulation and Data Analysis |
-| Lab Sheet 3 | Python Libraries and Applications |
+| Lab Sheet 3 | Student Performance Analysis and Visualization using Pandas and Matplotlib |
 | Lab Sheet 4 | TensorFlow and Keras – Machine Learning and Neural Networks |
 | Lab Sheet 5 | OpenCV – Image Processing, Face Detection and Video Processing |
 
